@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Application structure
+- Keep physics calculations and the reusable episode catalog in a browser-safe domain module, separate from SVG visuals, so scientific rules can be tested independently.
+- Mount learning state in a root provider; keep activity state across area navigation and persist only earned progress to browser storage, as this version is offline and account-free.
+- Keep each content area in its own TanStack route and share the navigation shell and five pedagogical stages across the experience.
