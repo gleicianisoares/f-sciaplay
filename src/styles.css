@@ -159,3 +159,25 @@ progress { appearance: none; height: 5px; display: block; width: 100%; border: n
 .doppler-ambulance .doppler-cross { fill: none; stroke: var(--primary); stroke-width: 2.4; }
 .doppler-observer circle, .doppler-observer path { fill: none; stroke: var(--primary); stroke-width: 2.4; stroke-linecap: round; }
 .doppler-observer text { fill: var(--muted-foreground); font-size: 10px; }
+.relativity-scene { margin-top: 18px; border: 1px solid var(--border); border-radius: 8px; background: var(--secondary); padding: 12px; }
+.relativity-scene>svg { width: 100%; height: auto; max-height: 190px; display: block; }
+.rel-star { fill: var(--muted-foreground); }
+.rel-earth { fill: var(--science-tint); stroke: var(--science); stroke-width: 1.6; }
+.rel-earth-line { fill: none; stroke: var(--science); stroke-width: 1.4; stroke-linecap: round; }
+.rel-label { fill: var(--muted-foreground); font-size: 10px; }
+.rel-hull { fill: var(--foreground); }
+.rel-fin { fill: var(--primary); }
+.rel-flame { stroke: var(--reward); stroke-width: 3; stroke-linecap: round; }
+.rel-ship.moving { animation: rel-fly linear infinite; }
+@keyframes rel-fly { from { transform: translateX(0); } to { transform: translateX(230px); } }
+@media (prefers-reduced-motion: reduce) { .rel-ship.moving { animation: none; } }
+.rel-bars { display: grid; gap: 12px; margin-top: 12px; }
+.rel-bar { display: grid; grid-template-columns: minmax(0, 170px) minmax(0, 1fr) auto; gap: 12px; align-items: center; font-size: 12px; }
+.rel-bar>span { color: var(--muted-foreground); }
+.rel-bar>div { height: 12px; border-radius: 6px; background: var(--background); overflow: hidden; }
+.rel-bar i { display: block; height: 100%; background: var(--ring); transition: width .3s; }
+.rel-bar.earth i { background: var(--reward); }
+.rel-bar strong { color: var(--reward); font-size: 13px; min-width: 120px; text-align: right; }
+.rel-scene-controls { display: flex; gap: 12px; align-items: center; margin-top: 12px; }
+.rel-scene-controls p { font-size: 11px; color: var(--muted-foreground); line-height: 1.6; }
+@media (max-width: 480px) { .rel-bar { grid-template-columns: 1fr auto; } .rel-bar>div { grid-column: 1 / -1; grid-row: 2; } .rel-bar strong { min-width: 0; } .rel-scene-controls { flex-direction: column; align-items: flex-start; } }
