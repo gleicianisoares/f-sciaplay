@@ -1,15 +1,18 @@
 import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from 'react';
 import { completeActivity, EMPTY_PROGRESS, parseProgress, type Progress, type BodyId, INITIAL_MASS } from '@/lib/science/model';
+import { INITIAL_ORBITAL_STATE, type OrbitalState } from '@/lib/science/orbital';
 const STORAGE_KEY = 'microciencia-progress-v1';
 type LearningState = { step: number; prediction: string; predictionSaved: boolean; mass: number; body: BodyId; answer: string; feedback: boolean };
 const INITIAL_STATE: LearningState = { step: 0, prediction: '', predictionSaved: false, mass: INITIAL_MASS, body: 'terra', answer: '', feedback: false };
-type LearningContext = { progress: Progress; ready: boolean; storageError: boolean; state: LearningState; update: (patch: Partial<LearningState>) => void; complete: () => void; repeat: () => void };
+type LearningContext = { progress: Progress; ready: boolean; storageError: boolean; state: LearningState; update: (patch: Partial<LearningState>) => void; complete: () => void; repeat: () => void; activity: string; selectActivity: (value: string) => void; orbital: OrbitalState; updateOrbital: (patch: Partial<OrbitalState>) => void; repeatOrbital: () => void };
 const Context = createContext<LearningContext | null>(null);
 export function LearningProvider({ children }: { children: ReactNode }) {
   const [progress, setProgress] = useState<Progress>(EMPTY_PROGRESS);
   const [ready, setReady] = useState(false);
   const [storageError, setStorageError] = useState(false);
   const [state, setState] = useState(INITIAL_STATE);
+  const [activity, selectActivity] = useState('peso');
+  const [orbital, setOrbital] = useState(INITIAL_ORBITAL_STATE);
   useEffect(() => {
     try { setProgress(parseProgress(localStorage.getItem(STORAGE_KEY))); } catch { setStorageError(true); }
     setReady(true);
@@ -19,7 +22,7 @@ export function LearningProvider({ children }: { children: ReactNode }) {
     try { localStorage.setItem(STORAGE_KEY, JSON.stringify(progress)); } catch { setStorageError(true); }
   }, [progress, ready]);
   const complete = useCallback(() => { if (ready) setProgress(current => completeActivity(current)); }, [ready]);
-  return <Context.Provider value={{ progress, ready, storageError, state, update: patch => setState(current => ({ ...current, ...patch })), complete, repeat: () => setState(INITIAL_STATE) }}>{children}</Context.Provider>;
+  return <Context.Provider value={{ progress, ready, storageError, state, update: patch => setState(current => ({ ...current, ...patch })), complete, repeat: () => setState(INITIAL_STATE), activity, selectActivity, orbital, updateOrbital: patch => setOrbital(current => ({ ...current, ...patch })), repeatOrbital: () => setOrbital(INITIAL_ORBITAL_STATE) }}>{children}</Context.Provider>;
 }
 export function useLearning() {
   const context = useContext(Context);

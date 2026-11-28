@@ -3,11 +3,14 @@ import { episodes } from '@/lib/science/model';
 import { PageHeading, JourneyAside, EpisodeCard } from './shell';
 import { Experiment } from './experiment';
 import { useLearning } from './progress-context';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { OrbitalExperiment } from './orbital-experiment';
 export function DiscoveriesPage() {
-  return <><PageHeading eyebrow="Seu universo de possibilidades" title="Descobertas" description="Faça perguntas. Teste ideias. Descubra a ciência ao seu redor."/><div className="discovery-layout"><div><Experiment/></div><JourneyAside/></div></>;
+  const { activity, selectActivity } = useLearning();
+  return <><PageHeading eyebrow="Seu universo de possibilidades" title="Descobertas" description="Faça perguntas. Teste ideias. Descubra a ciência ao seu redor."/><div className="discovery-layout"><Tabs value={activity} onValueChange={selectActivity}><TabsList className="activity-tabs" aria-label="Atividades de Missão espacial"><TabsTrigger value="peso"><FlaskConical size={15}/> Peso e gravidade</TabsTrigger><TabsTrigger value="orbital"><Rocket size={15}/> Missão orbital</TabsTrigger></TabsList><TabsContent value="peso"><Experiment/></TabsContent><TabsContent value="orbital"><OrbitalExperiment/></TabsContent></Tabs><JourneyAside/></div></>;
 }
 export function LibraryPage() {
-  return <><PageHeading eyebrow="Uma nova pergunta a cada episódio" title="Biblioteca" description="Da gravidade à luz, um universo de fenômenos para investigar."/><div className="library-summary"><span><BookOpen size={14}/> 5 episódios</span><span><Check size={14} className="text-science"/> 1 atividade disponível</span><span><LockKeyhole size={13}/> 4 em desenvolvimento</span></div><div className="library-grid">{episodes.map(episode => <EpisodeCard key={episode.id} episode={episode}/>)}</div></>;
+  return <><PageHeading eyebrow="Uma nova pergunta a cada episódio" title="Biblioteca" description="Da gravidade à luz, um universo de fenômenos para investigar."/><div className="library-summary"><span><BookOpen size={14}/> 5 episódios</span><span><Check size={14} className="text-science"/> 2 atividades disponíveis</span><span><LockKeyhole size={13}/> 4 em desenvolvimento</span></div><div className="library-grid">{episodes.map(episode => <EpisodeCard key={episode.id} episode={episode}/>)}</div></>;
 }
 export function AchievementsPage() {
   const { progress } = useLearning();

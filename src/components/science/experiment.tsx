@@ -9,7 +9,7 @@ const stages = ['Descubra', 'Preveja', 'Experimente', 'Compreenda', 'Desafie-se'
 export function StageProgress({ step }: { step: number }) {
   return <ol className="step-track" aria-label="Etapas da experiência">{stages.map((name, i) => <li key={name} className={i === step ? 'step-current' : i < step ? 'step-done' : ''} aria-current={i === step ? 'step' : undefined}><div className="step-label"><span>{i < step ? <Check size={10}/> : i+1}</span>{name}</div><div className="step-line"/></li>)}</ol>;
 }
-function StageHeading({ eyebrow, title, description, simulation = false }: { eyebrow: string; title: string; description?: string; simulation?: boolean }) {
+export function StageHeading({ eyebrow, title, description, simulation = false }: { eyebrow: string; title: string; description?: string; simulation?: boolean }) {
   return <><p className="stage-eyebrow"><Sparkles size={12}/>{eyebrow}</p><h3 className={`stage-title ${simulation ? 'sim-title' : ''}`}>{title}</h3>{description && <p className="stage-description">{description}</p>}</>;
 }
 export function DiscoverStage() {

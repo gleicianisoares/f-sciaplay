@@ -33,3 +33,5 @@ use the editor.
 - Keep physics calculations and the reusable episode catalog in a browser-safe domain module, separate from SVG visuals, so scientific rules can be tested independently.
 - Mount learning state in a root provider; keep activity state across area navigation and persist only earned progress to browser storage, as this version is offline and account-free.
 - Keep each content area in its own TanStack route and share the navigation shell and five pedagogical stages across the experience.
+- Keep orbital reference data and circular-orbit equations in the browser-safe orbital domain module; animate a schematic SVG independently of calculated speeds to avoid implying physical scale.
+- Select the two space activities within Discoveries using shared root-held transient state; orbital feedback never calls the earned-progress award or storage functions, preserving the existing reward contract.
