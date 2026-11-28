@@ -13,3 +13,8 @@
 - [x] Ativar Montanha-russa radical como episódio 2 com cinco etapas.
 - [x] Modelo do looping separado, simulador 2D com iniciar/pausar/reiniciar.
 - [x] 10 XP únicos do episódio, preservando os XP da Missão espacial; testes físicos e de progresso.
+
+# Etapa 4
+- [x] Ativar O som em movimento como episódio 3 com cinco etapas.
+- [x] Modelo Doppler separado, ondas 2D com iniciar/pausar/reiniciar, sem áudio.
+- [x] 10 XP únicos preservando os episódios anteriores; testes físicos e de progresso.

@@ -37,3 +37,4 @@ use the editor.
 - Select the two space activities within Discoveries using shared root-held transient state; orbital feedback never calls the earned-progress award or storage functions, preserving the existing reward contract.
 - Keep the loop-the-loop energy model in the browser-safe coaster domain module; the SVG uses real metre proportions and stops animation at the model's predicted contact-loss angle, never inventing post-failure motion.
 - Each rewarded activity has its own ID awarding 10 XP once; stored progress is rebuilt only from known IDs so XP cannot be inflated.
+- Keep the Doppler model (moving source, observer at rest in still air) in the browser-safe doppler domain module; the SVG wavefront spacing keeps the true v/c ratio while time is slowed, and no audio is played.

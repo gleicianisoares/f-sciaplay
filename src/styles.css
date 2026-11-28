@@ -153,3 +153,9 @@ progress { appearance: none; height: 5px; display: block; width: 100%; border: n
 .coaster-fail text { fill: #F4B45C; font-size: 10px; font-weight: 600; }
 .orbital-indicator.coaster-ok strong { color: var(--science); display: flex; align-items: center; gap: 6px; }
 .orbital-indicator.coaster-no strong { color: #F4B45C; display: flex; align-items: center; gap: 6px; }
+.doppler-wave { fill: none; stroke: var(--science); stroke-width: 1.4; }
+.doppler-ambulance rect, .doppler-ambulance path { fill: var(--foreground); stroke: none; }
+.doppler-ambulance .doppler-siren { fill: var(--primary); }
+.doppler-ambulance .doppler-cross { fill: none; stroke: var(--primary); stroke-width: 2.4; }
+.doppler-observer circle, .doppler-observer path { fill: none; stroke: var(--primary); stroke-width: 2.4; stroke-linecap: round; }
+.doppler-observer text { fill: var(--muted-foreground); font-size: 10px; }
