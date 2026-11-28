@@ -137,3 +137,19 @@ progress { appearance: none; height: 5px; display: block; width: 100%; border: n
 .orbital-complete { margin-top: 18px; line-height: 1.7; }
 @media (max-width: 480px) { .activity-tabs [role=tab] { font-size: 11px; gap: 5px; padding: 8px 5px; }.orbital-indicator { padding: 12px; }.orbital-indicator strong { font-size: 18px; }.library-summary { flex-wrap: wrap; }.orbital-altitude .mass-label { gap: 10px; }.orbital-altitude .mass-label strong { white-space: nowrap; } }
 @media (prefers-reduced-motion: reduce) { *, *:before, *:after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
+.coaster-figure { margin: 14px auto 20px; max-width: 560px; }
+.coaster-figure>svg { display: block; width: 100%; height: auto; }
+.coaster-figure figcaption { color: var(--muted-foreground); font-size: 10px; line-height: 1.7; text-align: center; }
+.coaster-track { fill: none; stroke: var(--science); stroke-width: 3; stroke-linecap: round; }
+.coaster-ground { stroke: var(--border); stroke-width: 1.5; }
+.coaster-support { stroke: var(--muted-foreground); stroke-width: 1.5; stroke-dasharray: 3 4; opacity: .6; }
+.coaster-hmin { stroke: #F4B45C; stroke-width: 1; stroke-dasharray: 5 4; }
+.coaster-hmin-text { fill: #F4B45C; font-size: 10px; }
+.coaster-h-text { fill: var(--foreground); font-size: 10px; }
+.coaster-radius { stroke: var(--muted-foreground); stroke-width: 1; }
+.coaster-cart rect { fill: #735CE8; stroke: #F5F7FF; stroke-width: 1; }
+.coaster-wheel { fill: #F5F7FF; }
+.coaster-fail circle { fill: none; stroke: #F4B45C; stroke-width: 2; stroke-dasharray: 3 3; }
+.coaster-fail text { fill: #F4B45C; font-size: 10px; font-weight: 600; }
+.orbital-indicator.coaster-ok strong { color: var(--science); display: flex; align-items: center; gap: 6px; }
+.orbital-indicator.coaster-no strong { color: #F4B45C; display: flex; align-items: center; gap: 6px; }

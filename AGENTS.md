@@ -35,3 +35,5 @@ use the editor.
 - Keep each content area in its own TanStack route and share the navigation shell and five pedagogical stages across the experience.
 - Keep orbital reference data and circular-orbit equations in the browser-safe orbital domain module; animate a schematic SVG independently of calculated speeds to avoid implying physical scale.
 - Select the two space activities within Discoveries using shared root-held transient state; orbital feedback never calls the earned-progress award or storage functions, preserving the existing reward contract.
+- Keep the loop-the-loop energy model in the browser-safe coaster domain module; the SVG uses real metre proportions and stops animation at the model's predicted contact-loss angle, never inventing post-failure motion.
+- Each rewarded activity has its own ID awarding 10 XP once; stored progress is rebuilt only from known IDs so XP cannot be inflated.

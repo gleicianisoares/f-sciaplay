@@ -8,3 +8,8 @@
 - [x] Adicionar seletor e cinco etapas da Missão orbital sem alterar a lição atual.
 - [x] Implementar modelo físico separado, visualização 2D e controles acessíveis.
 - [x] Verificar cálculos, fluxo completo, navegação, celular e preservação dos 10 XP.
+
+# Etapa 3
+- [x] Ativar Montanha-russa radical como episódio 2 com cinco etapas.
+- [x] Modelo do looping separado, simulador 2D com iniciar/pausar/reiniciar.
+- [x] 10 XP únicos do episódio, preservando os XP da Missão espacial; testes físicos e de progresso.
