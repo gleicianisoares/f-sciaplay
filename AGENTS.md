@@ -39,3 +39,4 @@ use the editor.
 - Each rewarded activity has its own ID awarding 10 XP once; stored progress is rebuilt only from known IDs so XP cannot be inflated.
 - Keep the Doppler model (moving source, observer at rest in still air) in the browser-safe doppler domain module; the SVG wavefront spacing keeps the true v/c ratio while time is slowed, and no audio is played.
 - Keep the time-dilation model (single ship, inertial frames, 0–0.95c, proper time fixed at 1 h) in the browser-safe relativity domain module; the ship animation is schematic and bars compare intervals between the same two events, never a round trip.
+- Keep the photoelectric model (hypothetical metal, φ fixed at 2.0 eV, frequency in units of 10¹⁴ Hz) in the browser-safe photoelectric domain module; Kmax depends only on frequency, intensity only scales the schematic electron count, and no emission reports Kmax as not applicable rather than zero.

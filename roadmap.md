@@ -21,3 +21,6 @@
 - [x] Ativar O som em movimento como episódio 3 com cinco etapas.
 - [x] Modelo Doppler separado, ondas 2D com iniciar/pausar/reiniciar, sem áudio.
 - [x] 10 XP únicos preservando os episódios anteriores; testes físicos e de progresso.
+
+# Etapa 6
+- [x] Ativar Quando a luz arranca elétrons como episódio 5 (modelo, cena, cinco etapas, 10 XP únicos, selo, mensagem de jornada concluída).

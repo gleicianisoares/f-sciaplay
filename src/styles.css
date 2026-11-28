@@ -181,3 +181,23 @@ progress { appearance: none; height: 5px; display: block; width: 100%; border: n
 .rel-scene-controls { display: flex; gap: 12px; align-items: center; margin-top: 12px; }
 .rel-scene-controls p { font-size: 11px; color: var(--muted-foreground); line-height: 1.6; }
 @media (max-width: 480px) { .rel-bar { grid-template-columns: 1fr auto; } .rel-bar>div { grid-column: 1 / -1; grid-row: 2; } .rel-bar strong { min-width: 0; } .rel-scene-controls { flex-direction: column; align-items: flex-start; } }
+.photo-scene { margin-top: 18px; border: 1px solid var(--border); border-radius: 8px; background: var(--secondary); padding: 12px; }
+.photo-scene>svg { width: 100%; height: auto; max-height: 210px; display: block; }
+.photo-lamp { fill: var(--reward-tint); stroke: var(--reward); stroke-width: 1.6; }
+.photo-metal { fill: var(--muted); stroke: var(--muted-foreground); stroke-width: 1.4; }
+.photo-wave { fill: none; stroke-width: 2.2; stroke-linecap: round; }
+.photo-photon { animation: photo-fly 1.6s linear infinite; }
+.photo-electron { animation: photo-emit 2s ease-out infinite; opacity: 0; }
+.photo-e { fill: var(--science); }
+.photo-e-sign { fill: var(--background); font-size: 10px; font-weight: 700; }
+.photo-paused .photo-photon, .photo-paused .photo-electron { animation-play-state: paused; }
+@keyframes photo-fly { from { transform: translate(0, var(--py)); opacity: 1; } 90% { opacity: 1; } to { transform: translate(195px, var(--py)); opacity: 0; } }
+@keyframes photo-emit { from { transform: translate(0, 0); opacity: 1; } to { transform: translate(-70px, var(--ey)); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .photo-photon { animation: none; transform: translate(150px, var(--py)); } .photo-electron { animation: none; opacity: 1; transform: translate(-40px, var(--ey)); } }
+.photo-freq { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 10px; align-items: center; font-size: 10px; color: var(--muted-foreground); margin-top: 10px; }
+.photo-freq>div { position: relative; height: 8px; border-radius: 4px; background: linear-gradient(90deg, hsl(0 90% 62%), hsl(60 90% 62%), hsl(140 90% 55%), hsl(210 90% 62%), hsl(280 90% 62%)); }
+.photo-freq i { position: absolute; top: -4px; left: var(--marker); width: 4px; height: 16px; margin-left: -2px; border-radius: 2px; background: var(--foreground); }
+.photo-verdict { margin-top: 10px; font-size: 13px; font-weight: 700; }
+.photo-verdict.yes { color: var(--science); } .photo-verdict.no { color: var(--reward); }
+.photo-buttons { display: flex; flex-wrap: wrap; gap: 8px; }
+.journey-complete { display: flex; align-items: center; gap: 6px; margin-top: 12px; color: var(--reward); font-weight: 700; font-size: 13px; }

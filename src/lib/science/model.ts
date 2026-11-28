@@ -3,7 +3,8 @@ export const ACTIVITY_ID = 'peso-e-massa';
 export const COASTER_ACTIVITY_ID = 'montanha-russa';
 export const DOPPLER_ACTIVITY_ID = 'efeito-doppler';
 export const RELATIVITY_ACTIVITY_ID = 'relatividade-especial';
-const REWARDED_ACTIVITIES = [ACTIVITY_ID, COASTER_ACTIVITY_ID, DOPPLER_ACTIVITY_ID, RELATIVITY_ACTIVITY_ID];
+export const PHOTO_ACTIVITY_ID = 'efeito-fotoeletrico';
+const REWARDED_ACTIVITIES = [ACTIVITY_ID, COASTER_ACTIVITY_ID, DOPPLER_ACTIVITY_ID, RELATIVITY_ACTIVITY_ID, PHOTO_ACTIVITY_ID];
 export const XP_PER_ACTIVITY = 10;
 export const MASS_MIN = 10;
 export const MASS_MAX = 120;
@@ -21,7 +22,7 @@ export const episodes = [
   { id: 'energia', title: 'Montanha-russa radical', topic: 'Energia mecânica', icon: 'coaster', available: true, className: 'energy' },
   { id: 'som', title: 'O som em movimento', topic: 'Efeito Doppler', icon: 'sound', available: true, className: 'sound' },
   { id: 'tempo', title: 'Uma viagem pelo tempo', topic: 'Relatividade Especial', icon: 'time', available: true, className: 'time' },
-  { id: 'luz', title: 'Quando a luz arranca elétrons', topic: 'Efeito fotoelétrico', icon: 'light', available: false, className: 'light' },
+  { id: 'luz', title: 'Quando a luz arranca elétrons', topic: 'Efeito fotoelétrico', icon: 'light', available: true, className: 'light' },
 ] as const;
 export type Episode = typeof episodes[number];
 export type Progress = { completed: string[]; xp: number };
@@ -32,7 +33,7 @@ export function completeActivity(progress: Progress, id: string = ACTIVITY_ID): 
 }
 /** Episodes (of the five planned) with their rewarded activity completed. */
 export function completedEpisodes(progress: Progress) {
-  return { espaco: progress.completed.includes(ACTIVITY_ID), energia: progress.completed.includes(COASTER_ACTIVITY_ID), som: progress.completed.includes(DOPPLER_ACTIVITY_ID), tempo: progress.completed.includes(RELATIVITY_ACTIVITY_ID) };
+  return { espaco: progress.completed.includes(ACTIVITY_ID), energia: progress.completed.includes(COASTER_ACTIVITY_ID), som: progress.completed.includes(DOPPLER_ACTIVITY_ID), tempo: progress.completed.includes(RELATIVITY_ACTIVITY_ID), luz: progress.completed.includes(PHOTO_ACTIVITY_ID) };
 }
 export function parseProgress(raw: string | null): Progress {
   try {
