@@ -28,3 +28,6 @@
 # Etapa 7
 - [x] Refinar contraste, textos pequenos, sliders, fórmulas e ondas sem alterar funcionamento.
 - [x] Verificar fórmulas e controles em computador/celular e executar testes de regressão (63 testes; percursos completos em 390, 742 e 1280 px; 50 XP preservados).
+
+# Etapa 8
+- [x] Polimento mínimo: contorno da nave; legenda orbital e espaçamentos já adequados.
