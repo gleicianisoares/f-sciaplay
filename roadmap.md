@@ -24,3 +24,7 @@
 
 # Etapa 6
 - [x] Ativar Quando a luz arranca elétrons como episódio 5 (modelo, cena, cinco etapas, 10 XP únicos, selo, mensagem de jornada concluída).
+
+# Etapa 7
+- [x] Refinar contraste, textos pequenos, sliders, fórmulas e ondas sem alterar funcionamento.
+- [x] Verificar fórmulas e controles em computador/celular e executar testes de regressão (63 testes; percursos completos em 390, 742 e 1280 px; 50 XP preservados).

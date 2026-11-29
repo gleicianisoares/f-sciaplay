@@ -11,7 +11,7 @@
 :root {
   color-scheme: dark;
   --radius: .5rem;
-  --background: oklch(.177 .036 269); --foreground: oklch(.977 .01 274); --card: oklch(.208 .034 270); --primary: oklch(.573 .2 287); --primary-foreground: oklch(.99 .003 274); --secondary: oklch(.26 .038 274); --muted: oklch(.237 .03 270); --muted-foreground: oklch(.713 .025 272); --accent: oklch(.298 .062 283); --destructive: oklch(.71 .15 24); --border: oklch(.303 .029 272); --ring: oklch(.76 .12 285); --science: oklch(.731 .118 206); --reward: oklch(.811 .125 73);
+  --background: oklch(.177 .036 269); --foreground: oklch(.977 .01 274); --card: oklch(.208 .034 270); --primary: oklch(.573 .2 287); --primary-foreground: oklch(.99 .003 274); --secondary: oklch(.26 .038 274); --muted: oklch(.237 .03 270); --muted-foreground: oklch(.79 .025 272); --accent: oklch(.298 .062 283); --destructive: oklch(.71 .15 24); --border: oklch(.303 .029 272); --ring: oklch(.76 .12 285); --science: oklch(.731 .118 206); --reward: oklch(.811 .125 73);
   --space-transparent: oklch(.13 .03 267 / 0); --space-shadow: oklch(.1 .028 268 / .84); --space-line: oklch(.54 .05 264 / .25); --space-star: oklch(.87 .025 245 / .6);
   --earth-lit: oklch(.74 .13 217); --earth-mid: oklch(.51 .13 249); --earth-dark: oklch(.22 .07 255); --earth-land: oklch(.63 .09 173); --earth-cloud: oklch(.92 .025 220 / .48);
   --moon-lit: oklch(.87 .02 250); --moon-mid: oklch(.66 .02 252); --moon-dark: oklch(.31 .024 257); --moon-crater: oklch(.35 .025 257 / .27);
@@ -153,7 +153,7 @@ progress { appearance: none; height: 5px; display: block; width: 100%; border: n
 .coaster-fail text { fill: #F4B45C; font-size: 10px; font-weight: 600; }
 .orbital-indicator.coaster-ok strong { color: var(--science); display: flex; align-items: center; gap: 6px; }
 .orbital-indicator.coaster-no strong { color: #F4B45C; display: flex; align-items: center; gap: 6px; }
-.doppler-wave { fill: none; stroke: var(--science); stroke-width: 1.4; }
+.doppler-wave { fill: none; stroke: var(--reward); stroke-width: 1.8; }
 .doppler-ambulance rect, .doppler-ambulance path { fill: var(--foreground); stroke: none; }
 .doppler-ambulance .doppler-siren { fill: var(--primary); }
 .doppler-ambulance .doppler-cross { fill: none; stroke: var(--primary); stroke-width: 2.4; }
@@ -201,3 +201,71 @@ progress { appearance: none; height: 5px; display: block; width: 100%; border: n
 .photo-verdict.yes { color: var(--science); } .photo-verdict.no { color: var(--reward); }
 .photo-buttons { display: flex; flex-wrap: wrap; gap: 8px; }
 .journey-complete { display: flex; align-items: center; gap: 6px; margin-top: 12px; color: var(--reward); font-weight: 700; font-size: 13px; }
+
+/* Controlled legibility refinements: shared presentation only. */
+.stage-description, .explanation-grid p, .science-feedback p { font-size: 13px; }
+.scene-body span, .weight-body p, .weight-body strong span,
+.range-labels, .episode-label p, .activity-meta, .experiment-caption,
+.orbital-figure figcaption, .coaster-figure figcaption, .orbital-model-note,
+.orbital-indicator p, .photo-freq, .discover-hint, .progress-label,
+.journey-stats p, .science-note p { font-size: 11px; }
+.orbital-indicator h4, .mass-label, .rel-scene-controls p { font-size: 12px; }
+.altitude-text, .coaster-hmin-text, .coaster-h-text, .coaster-fail text,
+.doppler-observer text, .rel-label { font-size: 12px; }
+.mass-label { gap: 12px; line-height: 1.6; }
+.mass-label strong { font-size: 18px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.mass-control input[type=range] {
+  appearance: none; width: 100%; height: 28px; min-height: 28px;
+  margin: 12px 0 5px; background: transparent; accent-color: var(--science);
+}
+.mass-control input[type=range]::-webkit-slider-runnable-track {
+  height: 8px; border-radius: 4px;
+  background: linear-gradient(to right, var(--science) 0 var(--range-fill), var(--accent) var(--range-fill) 100%);
+  box-shadow: 0 0 0 1px var(--muted-foreground);
+}
+.mass-control input[type=range]::-webkit-slider-thumb {
+  appearance: none; width: 22px; height: 22px; margin-top: -7px;
+  border: 3px solid var(--foreground); border-radius: 50%; background: var(--primary);
+  box-shadow: 0 0 0 2px var(--background);
+}
+.mass-control input[type=range]::-moz-range-track {
+  height: 8px; border-radius: 4px; background: var(--accent);
+  box-shadow: 0 0 0 1px var(--muted-foreground);
+}
+.mass-control input[type=range]::-moz-range-progress { height: 8px; border-radius: 4px; background: var(--science); }
+.mass-control input[type=range]::-moz-range-thumb {
+  width: 16px; height: 16px; border: 3px solid var(--foreground);
+  border-radius: 50%; background: var(--primary); box-shadow: 0 0 0 2px var(--background);
+}
+.range-labels { line-height: 1.6; }
+.formula-block, .sim-equation {
+  background: var(--background); border: 1px solid var(--border); border-radius: 6px;
+  padding: 20px 16px; line-height: 1.7;
+}
+.formula-block p { font-size: 12px; line-height: 1.8; }
+.formula-block strong { display: block; }
+.formula-block math { font-family: math; font-size: 24px; math-style: normal; }
+.formula-label { display: block; margin: 4px 0; color: var(--muted-foreground); font-family: var(--font-sans); font-size: 12px; font-weight: 500; }
+.formula-label math { font-size: 19px; }
+.sim-equation { flex-wrap: wrap; font-size: 12px; }
+.sim-equation strong { min-width: 0; overflow-wrap: anywhere; }
+.sim-equation math { font-size: 19px; math-style: normal; }
+@media (max-width: 480px) {
+  .formula-block, .sim-equation { padding: 18px 12px; }
+  .formula-block math { font-size: 21px; }
+  .formula-label math, .sim-equation math { font-size: 17px; }
+  .explanation-grid p, .stage-description { font-size: 12px; }
+  .scene-body span { font-size: 10px; }
+}
+
+/* Allow the existing episode selector to fit narrow screens without clipping. */
+.discovery-layout > div { min-width: 0; }
+@media (max-width: 600px) {
+  .activity-tabs { flex-wrap: wrap; }
+  .activity-tabs [role=tab] { flex: 1 1 calc(33.333% - 10px); min-width: 0; }
+  .episode-label { min-width: 0; }
+  .episode-label > div { min-width: 0; }
+  .episode-label p { line-height: 1.6; }
+  .episode-icon { flex-shrink: 0; }
+  .activity-meta { flex-shrink: 0; }
+}
