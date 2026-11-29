@@ -1,4 +1,5 @@
 import { useEffect, type CSSProperties } from 'react';
+import type {} from '@/mathml';
 import { Rocket, Clock3, ArrowRight, ArrowLeft, RotateCcw, BookOpen, Lightbulb, Check, Sparkles, FlaskConical, CircleHelp } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogTitle, DialogDescription, DialogTrigger } from '@/components/ui/dialog';
